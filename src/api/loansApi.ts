@@ -1,6 +1,6 @@
-import { getAuthHeaders } from "./apiUtils";
+import { API_BASE_URL, getAuthHeaders } from "./apiUtils";
 
-const BASE_URL = "http://localhost:8080/api";
+const BASE_URL = `${API_BASE_URL}/api`;
 
 export async function fetchLoans() {
   const res = await fetch(

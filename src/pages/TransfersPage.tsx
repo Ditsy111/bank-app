@@ -74,13 +74,13 @@ export default function TransfersPage() {
             amount: ""
         });
 
-    } catch {
-
-        alert("Transfer failed");
+    }catch (err: any) {
+  alert(err?.message || "Transfer failed");
+}
 
     }
 
-}
+
 
   return (
     <div className="p-6 bg-background min-h-screen">

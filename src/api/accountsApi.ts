@@ -1,7 +1,7 @@
-import { getAuthHeaders } from "./apiUtils";
+import { API_BASE_URL, getAuthHeaders } from "./apiUtils";
 
 // This file handles ALL account data operations
-const BASE_URL = "http://localhost:8080/api";
+const BASE_URL = `${API_BASE_URL}/api`;
 
 export async function fetchAccounts() {
   const res = await fetch(`${BASE_URL}/accounts`,
@@ -32,7 +32,7 @@ export async function createAccount(data: any) {
 
 export async function deposit(accountId: string, amount: number) {
   const res = await fetch(
-    `http://localhost:8080/api/accounts/${accountId}/deposit?amount=${amount}`,
+    `${BASE_URL}/accounts/${accountId}/deposit?amount=${amount}`,
     { method: "POST", headers: getAuthHeaders() }
   );
 
@@ -45,7 +45,7 @@ export async function deposit(accountId: string, amount: number) {
 
 export async function withdraw(accountId: string, amount: number) {
   const res = await fetch(
-    `http://localhost:8080/api/accounts/${accountId}/withdraw?amount=${amount}`,
+    `${BASE_URL}/accounts/${accountId}/withdraw?amount=${amount}`,
     { method: "POST", headers: getAuthHeaders() }
   );
 

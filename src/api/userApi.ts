@@ -1,6 +1,6 @@
-import { getAuthHeaders } from "./apiUtils";
+import { API_BASE_URL, getAuthHeaders } from "./apiUtils";
 
-const BASE_URL = "http://localhost:8080/api/users";
+const BASE_URL = `${API_BASE_URL}/api/users`;
 
 export type CurrentUser = {
     firstName: string;
@@ -33,7 +33,7 @@ export async function updateProfile(data: {
 }) {
 
   const res = await fetch(
-    "http://localhost:8080/api/users/profile",
+    `${BASE_URL}/profile`,
     {
       method: "PUT",
       headers: getAuthHeaders(),

@@ -1,6 +1,6 @@
-import { getAuthHeaders } from "./apiUtils";
+import { API_BASE_URL, getAuthHeaders } from "./apiUtils";
 
-const BASE_URL = "http://localhost:8080/api";
+const BASE_URL = `${API_BASE_URL}/api`;
 
 export async function transferMoney(from: string, to: string, amount: number) {
   const res = await fetch(`${BASE_URL}/transfers`, {
@@ -13,5 +13,9 @@ export async function transferMoney(from: string, to: string, amount: number) {
     body: JSON.stringify({ from, to, amount })
   });
 
-  return res.text();
+  if (!res.ok) {
+  const errorText = await res.text();
+  throw new Error(errorText || "Transfer failed");
+}
+return res.text();
 }

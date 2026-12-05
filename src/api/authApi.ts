@@ -1,4 +1,6 @@
-const BASE_URL = "http://localhost:8080/auth";
+import { API_BASE_URL } from "./apiUtils";
+
+const BASE_URL = `${API_BASE_URL}/auth`;
 
 export type AuthResponse = {
   accessToken: string;
@@ -12,6 +14,7 @@ export type LoginResponse = {
 export type OtpLoginResponse = {
     message: string;
     phoneNumber: string;
+    demoOtp?: string; // Optional field for demo purposes
 };
 
 

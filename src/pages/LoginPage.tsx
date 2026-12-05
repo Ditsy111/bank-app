@@ -33,7 +33,7 @@ export default function LoginPage() {
 
   const [otpTimer, setOtpTimer] = useState(0);
 const [resendTimer, setResendTimer] = useState(0);
-
+const [demoOtp, setDemoOtp] = useState("");
   // =========================
   // ERROR
   // =========================
@@ -55,8 +55,11 @@ const [resendTimer, setResendTimer] = useState(0);
      try {
         const response = await loginApi(email, password);
 
+        setDemoOtp(response.demoOtp || "");
+
         setPhoneNumber(response.phoneNumber);
         setOtpSent(true);
+
 
     } catch {
         setError("Invalid email or password");
@@ -240,6 +243,12 @@ const [resendTimer, setResendTimer] = useState(0);
                 }
                 className="w-full border border-border rounded-lg px-3 py-2"
               />
+
+              {demoOtp && (
+      <p className="text-xs text-muted-foreground">
+        Demo OTP: {demoOtp}
+      </p>
+    )}
 
 
               <button

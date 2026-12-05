@@ -121,9 +121,9 @@ useEffect(() => {
   try {
     await transferMoney(from, to, amount);
     await loadData(); // refresh accounts
-  } catch {
-    throw new Error("Transfer failed");
-  }
+  } catch (error:any) {
+  throw new Error(error?.message || "Transfer failed");
+}
 }
 
 async function createAccountHandler(data: CreateAccountRequest) {
