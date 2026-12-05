@@ -14,7 +14,7 @@ const [formData, setFormData] = useState({
   termMonths: ""
 });
 
-  const [selectedCustomer, setSelectedCustomer] = useState("all");
+  const [selectedCustomer] = useState("all");
 
   // Filter loans
   const filteredLoans =

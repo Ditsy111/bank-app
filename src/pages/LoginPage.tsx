@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   loginApi,
   requestOtp
@@ -11,7 +11,7 @@ export default function LoginPage() {
 
   const navigate = useNavigate();
 
-  const { login, verifyOtp } = useAuth();
+  const {verifyOtp } = useAuth();
 
   const { refreshData } = useBank();
 
@@ -31,8 +31,6 @@ export default function LoginPage() {
 
   const [otpSent, setOtpSent] = useState(false);
 
-  const [otpTimer, setOtpTimer] = useState(0);
-const [resendTimer, setResendTimer] = useState(0);
 const [demoOtp, setDemoOtp] = useState("");
   // =========================
   // ERROR

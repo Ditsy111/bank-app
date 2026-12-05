@@ -1,10 +1,9 @@
-import { useState, useEffect} from "react";
+import { useState} from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   requestPasswordReset,
   resetPassword
 } from "../api/authApi";
-import AdminTransactionsPage from "../pages/AdminTransactionsPage";
 
 export default function ForgotPasswordPage() {
 
