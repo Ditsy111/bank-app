@@ -21,15 +21,27 @@ export default function TransfersPage() {
 
     // ✅ keep only transfers
     const transferTransactions = data.filter(
-      (t: any) => t.category === "transfer"
+      (t: Transaction) => t.category === "transfer"
     );
 
     setTransactions(transferTransactions);
   }
 
   useEffect(() => {
-  loadTransactions();
-}, []);
+    let active = true;
+
+    fetchAllTransactions().then((data) => {
+      if (!active) return;
+      const transferTransactions = data.filter(
+        (t: Transaction) => t.category === "transfer"
+      );
+      setTransactions(transferTransactions);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Show only transfer-related transactions
   const recentTransfers = transactions
@@ -74,9 +86,9 @@ export default function TransfersPage() {
             amount: ""
         });
 
-    }catch (err: any) {
-  alert(err?.message || "Transfer failed");
-}
+    } catch (err: unknown) {
+      alert(err instanceof Error ? err.message : "Transfer failed");
+    }
 
     }
 

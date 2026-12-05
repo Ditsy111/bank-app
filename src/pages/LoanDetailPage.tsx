@@ -13,22 +13,22 @@ export default function LoanDetailPage() {
 
   const loan = loans.find(l => l.id === loanId);
 
+  useEffect(() => {
+    async function loadTransactions() {
+      const data = await fetchAllTransactions();
+      setTransactions(data);
+    }
+
+    loadTransactions();
+  }, []);
+
   if (!loan) {
     return <div className="p-6">Loan not found.</div>;
   }
 
-  useEffect(() => {
-  async function loadTransactions() {
-    const data = await fetchAllTransactions();
-    setTransactions(data);
-  }
-
-  loadTransactions();
-}, []);
-
   const loanPayments = transactions.filter(
-  (t:any)=> t.category === "loan-payment" && t.loanId === loanId
-);
+    (t: Transaction) => t.category === "loan-payment" && t.loanId === loanId
+  );
 
 
   return (
