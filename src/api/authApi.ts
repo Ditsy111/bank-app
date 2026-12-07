@@ -115,7 +115,16 @@ export async function loginApi(
   });
 
   if (!res.ok) {
-    throw new Error("Login failed");
+    let message = "Login failed";
+    try {
+      const errData = await res.json();
+      if (errData?.message) {
+        message = errData.message;
+      }
+    } catch {
+      // keep fallback message
+    }
+    throw new Error(message);
   }
 
   return res.json();   //this takes email and password as input and returns message and phoneNumber
