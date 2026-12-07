@@ -12,6 +12,8 @@ export default function ForgotPasswordPage() {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [otp, setOtp] = useState("");
 
+  const [demoOtp, setDemoOtp] = useState("");
+
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
@@ -23,13 +25,14 @@ export default function ForgotPasswordPage() {
 
     setError("");
     setMessage("");
+    const res = await requestPasswordReset(phoneNumber);
 
     try {
 
-      await requestPasswordReset(phoneNumber);
 
-      setOtpSent(true);
-      setMessage("OTP generated successfully");
+   setDemoOtp(res.demoOtp || "");
+   setOtpSent(true);
+   setMessage("OTP generated successfully");
 
     } catch {
 
@@ -114,6 +117,7 @@ export default function ForgotPasswordPage() {
           </div>
 
         ) : (
+          
 
           <form onSubmit={handleResetPassword}>
 
@@ -130,6 +134,13 @@ export default function ForgotPasswordPage() {
               className="w-full border p-2 mb-4"
               placeholder="Enter OTP"
             />
+            {/* Display demo OTP below the OTP input */}
+{demoOtp && (
+  <p className="text-xs text-muted-foreground mb-3">
+    Demo OTP: {demoOtp}
+  </p>
+)}
+
 
 
             <label className="block mb-2">

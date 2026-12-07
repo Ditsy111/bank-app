@@ -49,7 +49,7 @@ export async function requestOtp(
 
 export async function requestPasswordReset(
   phoneNumber: string
-): Promise<string> {
+): Promise<OtpLoginResponse> {
 
   const res = await fetch(`${BASE_URL}/password/request`, {
     method: "POST",
@@ -63,9 +63,8 @@ export async function requestPasswordReset(
     throw new Error("Failed to request password reset");
   }
 
-  return res.text();
+  return res.json();
 }
-
 
 export async function resetPassword(
   phoneNumber: string,
